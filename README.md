@@ -31,3 +31,4 @@ Wie verwendet man das Programm? Hier genügt eine Beschreibung der ersten Schrit
 1. Markdown Syntax im Gitlab: https://docs.gitlab.com/ee/user/markdown.html (das HTW Gitlab unterstützt nicht alles)
 2. PlantUML: https://plantuml.com/ (falls Sie nicht gerne klicken und Diagramme auch gern im Git verwalten)
 3. Gitlab bietet auch eine Kanban-Funktionalität (siehe Boards & Issues) - nutzen Sie dies für Ihr Projektmanagement
+4. Vorlesungsunterlagen Programmierung 2 - mehr zu Git etc. https://www.erodner.de/prog2-lecture/
