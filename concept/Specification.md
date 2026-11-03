@@ -16,30 +16,26 @@
 
 CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: Eine Gruppe wählt gemeinsam einen Film, ohne dass jemand ausführlich verhandeln muss.
 
-Problem: Bei Filmabenden mit mehreren Personen dauert die Auswahl oft länger als der Film. Streamingdienste zeigen nur persönliche Empfehlungen, nicht die Schnittmenge einer Gruppe.
+**Problem:** Bei Filmabenden mit mehreren Personen dauert die Auswahl oft länger als der Film. Streamingdienste zeigen nur persönliche Empfehlungen, nicht die Schnittmenge einer Gruppe.
 
-Lösung: Eine Person erstellt eine Gruppe, die anderen treten per Code bei. Jedes Mitglied liked oder disliked Filmvorschläge. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match.
+**Lösung:** Eine Person erstellt eine Gruppe, die anderen treten per Code bei. Jedes Mitglied liked oder disliked Filmvorschläge. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match.
 
-Nutzen aus Anbietersicht:
+**Nutzen aus Anbietersicht:**
     • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen
     • Einfache Bedienung, die ohne Anleitung auskommt
     • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt
-Priorisierung der Ziele:
+**Priorisierung der Ziele:**
     1. Muss: Nutzerverwaltung, Gruppen, Filmvorschläge, Like/Dislike, Match
     2. Soll: Filter nach Genre und Erscheinungsjahr, Gruppe verlassen
     3. Kann: Filter nach Schauspieler, Streaming-Anbieter, Match-Historie, Profilverwaltung
 
-Nicht Ziel des Projekts: 
+**Nicht Ziel des Projekts:**
     • Abspielen von Filmen
     • Bezahlfunktionen
+
 ## 2. Anforderungsanalyse
 
-### 2.1 Funktionale Anforderungen / Use-Cases
-
-
-Beschreiben Sie die wesentlichen funktionalen Anforderungen bzw. Use-Cases Ihres Systems. In diesem Abschnitt dreht sich alles um Anforderungen aus
-Nutzersicht. Eine Definition von internen Abläufen ist hier nicht sinnvoll.
-Erstellen Sie ein Use-Case-Diagramm sowie eine Tabelle mit einer Beschreibung der funktionalen Anforderungen.  
+### 2.1 Funktionale Anforderungen / Use-Cases  
 
 | ID | Use Case | Beschreibung | Priorität | Verantwortlich |
 | :--- | :--- | :--- | :--- | :--- | 
@@ -144,9 +140,9 @@ Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.
 
 ## 5. Kooperationen, Zeitschiene und Verwertungsplan
 
-Kooperationen: Es gibt keine Zusammenarbeit mit anderen Teams oder Studiengängen. Als externe Datenquelle dient TMDB.
+**Kooperationen:** Es gibt keine Zusammenarbeit mit anderen Teams oder Studiengängen. Als externe Datenquelle dient TMDB.
 
-Meilensteinplan:
+**Meilensteinplan:**
 | Bis | Meilenstein | Verantwortlich |
 | :--- | :--- | :--- |
 | 08.11.2026 | Technische Spezifikation, GitLab-Setup (Solution, .gitignore, Klassen und Methoden, README) | alle |
@@ -158,9 +154,9 @@ Meilensteinplan:
 | 17.01.2027 | UC-09 (Filter), Soll-Funktionen, Fehlerbehebung | Mario, Yunus |
 | nach Kursplan | Kann-Funktionen (UC-10, UC-11, UC-12), Abschlusstest, Dokumentation | alle |
 
-Verwertungsplan: Nach Projektende wird der Quellcode mit README und Screenshots auf GitHub veröffentlicht. Eine Weiterentwicklung als private Anwendung für Freundeskreise ist möglich.
+**Verwertungsplan:** Nach Projektende wird der Quellcode mit README und Screenshots auf GitHub veröffentlicht. Eine Weiterentwicklung als private Anwendung für Freundeskreise ist möglich.
 
-Lizenz: MIT-Lizenz. Die Filmdaten stammen von TMDB und unterliegen deren Nutzungsbedingungen.
+**Lizenz:** MIT-Lizenz. Die Filmdaten stammen von TMDB und unterliegen deren Nutzungsbedingungen.
 
 ## Letzter Check
 
