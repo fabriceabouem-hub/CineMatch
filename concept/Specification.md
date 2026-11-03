@@ -5,8 +5,8 @@
 **MitarbeiterInnen:**
 
 - Fabrice Dylan Abouem A Messe
-- <<Mario Krüger>>
-- <<Yunus Yesilöz>>
+- Mario Krüger
+- Yunus Yesilöz
 
 ## Inhaltsverzeichnis
 
