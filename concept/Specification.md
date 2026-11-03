@@ -59,7 +59,7 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 
 | ID | Anforderung |
 | :--- | :--- |
-| NFA-01 | Das System ist eine Webanwendung und wird nur mit aktuellem Chrome und Edge unter Windows getestet. Safari und Mobilgeräte werden nicht gezielt unterstützt. |
+| NFA-01 | Das System ist eine Webanwendung und wird nur mit aktuellem Chrome und Firefox unter Windows getestet. Safari und Mobilgeräte werden nicht gezielt unterstützt. |
 | NFA-02 | Eine Gruppe hat 2 bis 10 Mitglieder. Für größere Gruppen werden keine Optimierungen vorgenommen. |
 | NFA-03 | Passwörter werden gehasht gespeichert. Gruppendaten sind nur für Mitglieder per JWT abrufbar. Der TMDB-Schlüssel liegt nur in User Secrets oder Umgebungsvariablen, nie im Repository. |
 | NFA-04 | Eingaben werden auf Pflichtfelder und Format geprüft (gültige E-Mail, Passwort mit mindestens 8 Zeichen). Weitergehende Plausibilitätsprüfungen entfallen. |
