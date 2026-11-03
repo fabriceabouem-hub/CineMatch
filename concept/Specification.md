@@ -4,7 +4,7 @@
 
 **MitarbeiterInnen:**
 
-- <<Fabrice Dylan Abouem A Messe>>
+- Fabrice Dylan Abouem A Messe
 - <<Mario Krüger>>
 - <<Yunus Yesilöz>>
 
