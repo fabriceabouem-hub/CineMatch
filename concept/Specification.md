@@ -4,7 +4,7 @@
 
 **MitarbeiterInnen:**
 
-- <<Fabrice Abouem >>
+- <<Fabrice Abouem>>
 - <<Mario Krüger>>
 - <<Yunus Yesilöz>>
 
