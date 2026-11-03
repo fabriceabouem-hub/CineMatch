@@ -21,9 +21,11 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 
 **Lösung:** Eine Person erstellt eine Gruppe, die anderen treten per Code bei. Jedes Mitglied liked oder disliked Filmvorschläge. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match.
 
-**Nutzen aus Anbietersicht:**  
+``Anmerkung ER: Was für ein Code? Genauer sein bei den Formulierungen; Gibt es ein Fallback-Mechanismus wenn man nach einer Zeit keinen Film findet den alle "liken"?``
+
+**Nutzen aus Anbietersicht:**  ``ER: komische Formulierung``
     • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen  
-    • Einfache Bedienung, die ohne Anleitung auskommt  
+    • Einfache Bedienung, die ohne Anleitung auskommt  ``ER: Das ist kein Nutzen sondern eine Eigenschaft``
     • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt  
 
 **Priorisierung der Ziele:**  
@@ -31,7 +33,7 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
     2. Soll: Filter nach Genre und Erscheinungsjahr, Gruppe verlassen  
     3. Kann: Filter nach Schauspieler, Streaming-Anbieter, Match-Historie, Profilverwaltung  
 
-
+``ER: Sehr gut!``
 **Nicht Ziel des Projekts:**  
     • Abspielen von Filmen  
     • Bezahlfunktionen
@@ -39,6 +41,8 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 ## 2. Anforderungsanalyse
 
 ### 2.1 Funktionale Anforderungen / Use-Cases  
+
+``ER: Ich glaube man muss sich auch überlegen, welche Filme eigentlich der Gruppe präsentiert werden. Woher kommt die Menge von Filmen die man bewerten sollte? Wenn man alle Filme bewerten lässt, dauert das ja auch ziemlich lang. Hier sollte Sie sich noch etwas einfallen lassen. Ergänzen Sie auch gern die UCs um optionale UC die wir besprochen hatten: QR-Code anzeigen, IMDB-Rating, etc.``
 
 | ID | Use Case | Beschreibung | Priorität | Verantwortlich |
 | :--- | :--- | :--- | :--- | :--- | 
@@ -63,7 +67,7 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 | NFA-02 | Eine Gruppe hat 2 bis 10 Mitglieder. Für größere Gruppen werden keine Optimierungen vorgenommen. |
 | NFA-03 | Passwörter werden gehasht gespeichert. Gruppendaten sind nur für Mitglieder per JWT abrufbar. Der TMDB-Schlüssel liegt nur in User Secrets oder Umgebungsvariablen, nie im Repository. |
 | NFA-04 | Eingaben werden auf Pflichtfelder und Format geprüft (gültige E-Mail, Passwort mit mindestens 8 Zeichen). Weitergehende Plausibilitätsprüfungen entfallen. |
-| NFA-05 | Die Daten liegen in einer lokalen SQLite-Datei. Es gibt kein produktives Hosting und keine Backups. |
+| NFA-05 | Die Daten liegen in einer lokalen SQLite-Datei. Es gibt kein produktives Hosting und keine Backups. ``ER: Naja, man will ja als Gruppe auf gemeinsame Daten zugreifen oder auch von einer Gruppe (mit einzelnen Endgeräten sammeln), daher müssen Sie schon was hosten oder intelligente P2P Kommunikation betreiben. Hosting klingt einfacher!`` |
 | NFA-06 | Die Oberfläche ist nur auf Deutsch. Filmdaten werden von TMDB auf Deutsch angefragt. |
 | NFA-07 | Ein Match erscheint spätestens 5 Sekunden nach dem letzten Like. |
 | NFA-08 | Die Match-Logik und die Services erreichen mindestens 70 % Zeilenabdeckung durch Unit-Tests. Jeder Muss-Use-Case hat mindestens einen automatisierten Test. |
@@ -76,8 +80,8 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 | :--- | :--- |
 | Störung in der Teamkommunikation | Wöchentliches Teammeeting, Pflichtteilnahme, klare Zuständigkeit je Use Case. |
 | Ausfall oder Krankheit eines Mitglieds | Muss-Umfang klein halten, jeder Merge Request wird von einer zweiten Person geprüft, sodass Aufgaben übernommen werden können. |
-| TMDB ist nicht erreichbar oder drosselt Anfragen | Geladene Filme in der Datenbank zwischenspeichern. Für Tests eine Fake-Implementierung von IMovieProvider nutzen. |
-| Einarbeitung ins Frontend (Blazor) dauert zu lange | In den ersten zwei Wochen ein einfaches Beispiel-UI aufbauen. Fallback: Razor Pages ohne interaktive Komponenten. |
+| TMDB ist nicht erreichbar oder drosselt Anfragen | Geladene Filme in der Datenbank zwischenspeichern. Für Tests eine Fake-Implementierung von IMovieProvider nutzen. ``ER: Sehr gut`` |
+| Einarbeitung ins Frontend (Blazor) dauert zu lange | In den ersten zwei Wochen ein einfaches Beispiel-UI aufbauen. Fallback: Razor Pages ohne interaktive Komponenten. ``ER: hier gerne mal in die neuen Prog2 Unterlagen schauen: https://www.erodner.de/prog2-lecture/``|
 | Merge-Konflikte durch gleichzeitige Arbeit | Kleine Feature-Branches, regelmäßige Integration in develop, Merge Requests innerhalb von zwei Tagen prüfen. |
 | Zeitplan wird nicht eingehalten | Wöchentlicher Abgleich mit dem Meilensteinplan. |
 
@@ -95,7 +99,23 @@ Die GUI besteht aus sechs Hauptansichten.
 | Filter | Auswahl von Genre, Erscheinungsjahr und Schauspieler | UC-09 |
 | Match-Ansicht | Hervorgehobene Anzeige des gemeinsam gelikten Films, bei mehreren Matches eine Liste | UC-08, UC-11 |
 
+``ER: Hier sollten Sie mal etwas "skizzieren"/malen/generieren etc. - wir brauchen eine visuelle Vorstellung von der App``
+
+```
+Bis hierhin:
+      _
+     /(|
+    (  :
+   __\  \  _____
+ (____)  `|
+(____)|   |
+ (____).__|
+  (___)__.|_____
+```
+
 ## 3. Realisierung
+
+``ER: Den Rest brauchen wir natürlich noch! :P`` 
 
 ### 3.1 Komponenten
 
