@@ -3,7 +3,7 @@
 ## Technische Spezifikation im Programmierprojekt
 
 **MitarbeiterInnen:**
-- <<TEst Dylan Abouem A Messe>>
+- <<Hallo?>>
 - <<Mario Krüger>>
 - <<Yunus Yesilöz>>
 
