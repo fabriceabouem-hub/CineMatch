@@ -1,11 +1,11 @@
-# Projektname
+# CineMatch
 
 ## Technische Spezifikation im Programmierprojekt
 
 **MitarbeiterInnen:**
-- <<MitarbeiterIn 1>>
-- <<MitarbeiterIn 2>>
-- <<MitarbeiterIn 3>>
+- <<Fabrice Dylan Abouem A Messe>>
+- <<Mario Krüger>>
+- <<Yunus Yesilöz>>
 
 ## Inhaltsverzeichnis
 
@@ -21,16 +21,24 @@
 
 ## 1. Visionen und Ziele
 
-Beschreiben Sie die Visionen und Ziele für das Programmierprojekt.  
-Stellen Sie dabei die wichtigsten Punkte im Kontext des Systems dar und beschreiben Sie aus Anbietersicht den Nutzen, der mit dem zu realisierenden System erzielt werden soll.  
+CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: Eine Gruppe wählt gemeinsam einen Film, ohne dass jemand ausführlich verhandeln muss.
 
-**Leitfragen:**
-- Warum bauen Sie diese Lösung?  
-- Welches Problem wollen Sie lösen?  
-- Was muss man dafür verstehen?
+Problem: Bei Filmabenden mit mehreren Personen dauert die Auswahl oft länger als der Film. Streamingdienste zeigen nur persönliche Empfehlungen, nicht die Schnittmenge einer Gruppe.
 
-Hier zeigt der Anbieter, dass er das Problem des Auftraggebers verstanden hat und die wesentlichen Punkte auch in der richtigen Priorisierung erfasst hat.
+Lösung: Eine Person erstellt eine Gruppe, die anderen treten per Code bei. Jedes Mitglied liked oder disliked Filmvorschläge. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match.
 
+Nutzen aus Anbietersicht:
+    • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen
+    • Einfache Bedienung, die ohne Anleitung auskommt
+    • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt
+Priorisierung der Ziele:
+    1. Muss: Nutzerverwaltung, Gruppen, Filmvorschläge, Like/Dislike, Match
+    2. Soll: Filter nach Genre und Erscheinungsjahr, Gruppe verlassen
+    3. Kann: Filter nach Schauspieler, Streaming-Anbieter, Match-Historie, Profilverwaltung
+
+Nicht Ziel des Projekts: 
+    • Abspielen von Filmen
+    • Bezahlfunktionen
 ## 2. Anforderungsanalyse
 
 ### 2.1 Funktionale Anforderungen / Use-Cases
@@ -39,6 +47,24 @@ Hier zeigt der Anbieter, dass er das Problem des Auftraggebers verstanden hat un
 Beschreiben Sie die wesentlichen funktionalen Anforderungen bzw. Use-Cases Ihres Systems. In diesem Abschnitt dreht sich alles um Anforderungen aus
 Nutzersicht. Eine Definition von internen Abläufen ist hier nicht sinnvoll.
 Erstellen Sie ein Use-Case-Diagramm sowie eine Tabelle mit einer Beschreibung der funktionalen Anforderungen.  
+
+| ID | Use Case | Beschreibung | Priorität | Verantwortlich |
+| :--- | :--- | :--- | :--- | :--- | 
+| UC-01 | Registrieren | Nutzer legt ein Konto mit Benutzername, E-Mail und Passwort an. | Muss | Fabrice |
+| UC-02 | Anmelden/Abmelden | Nutzer meldet sich mit E-Mail und Passwort an und erhält eine Sitzung. | Muss | Fabrice |
+| UC-03 | Gruppe erstellen | Nutzer erstellt eine Gruppe mit Namen, das System erzeugt einen Beitrittscode. | Muss | Mario |
+| UC-04 | Gruppe per Code beitreten | Nutzer gibt einen Code ein und wird Mitglied der Gruppe. | Muss | Mario |
+| UC-05 | Gruppen und Mitglieder ansehen | Nutzer sieht seine Gruppen, deren Mitglieder und kann eine Gruppe verlassen. | Muss/Soll | Mario |
+| UC-06 | Filmvorschläge ansehen | Mitglied sieht den nächsten noch nicht bewerteten Film mit Poster, Titel, Jahr und Beschreibung. | Muss | Yunus |
+| UC-07 | Film liken/disliken | Mitglied bewertet den angezeigten Film, die Bewertung wird gespeichert. | Muss | Yunus |
+| UC-08 | Match anzeigen | Haben alle Mitglieder einen Film geliked, zeigt die Gruppe das Match an. | Muss | Yunus |
+| UC-09 | Filme filtern | Mitglied filtert Vorschläge nach Genre, Erscheinungsjahr (Soll) und Schauspieler (Kann). | Soll | Yunus |
+| UC-10 | Profil verwalten | Nutzer ändert Benutzernamen oder löscht sein Konto. | Kann | Fabrice |
+| UC-11 | Match-Historie | Gruppe sieht alle bisherigen Matches. | Kann | Mario |
+| UC-12 | Streaming-Anbieter anzeigen | Zu einem Film werden Streaming-Anbieter angezeigt. | Kann | Fabrice |
+
+
+
 
 **Hinweise:**
 - Wenn Sie mehr als 15 Use Cases haben, beschränken Sie sich in der Tabelle auf die kompliziertesten 15.  
@@ -54,6 +80,18 @@ Beispiel:
 - C ist zuständig für Frontend
 
 ### 2.2 Nicht-funktionale Anforderungen
+
+| ID | Anforderung |
+| :--- | :--- |
+| NFA-01 | Das System ist eine Webanwendung und wird nur mit aktuellem Chrome und Edge unter Windows getestet. Safari und Mobilgeräte werden nicht gezielt unterstützt. |
+| NFA-02 | Eine Gruppe hat 2 bis 10 Mitglieder. Für größere Gruppen werden keine Optimierungen vorgenommen. |
+| NFA-03 | Passwörter werden gehasht gespeichert. Gruppendaten sind nur für Mitglieder per JWT abrufbar. Der TMDB-Schlüssel liegt nur in User Secrets oder Umgebungsvariablen, nie im Repository. |
+| NFA-04 | Eingaben werden auf Pflichtfelder und Format geprüft (gültige E-Mail, Passwort mit mindestens 8 Zeichen). Weitergehende Plausibilitätsprüfungen entfallen. |
+| NFA-05 | Die Daten liegen in einer lokalen SQLite-Datei. Es gibt kein produktives Hosting und keine Backups. |
+| NFA-06 | Die Oberfläche ist nur auf Deutsch. Filmdaten werden von TMDB auf Deutsch angefragt. |
+| NFA-07 | Ein Match erscheint spätestens 5 Sekunden nach dem letzten Like. |
+| NFA-08 | Die Match-Logik und die Services erreichen mindestens 70 % Zeilenabdeckung durch Unit-Tests. Jeder Muss-Use-Case hat mindestens einen automatisierten Test. |
+| NFA-09 | Die TMDB-Quellenangabe wird in der Oberfläche angezeigt, wie in den TMDB-Nutzungsbedingungen verlangt. |
 
 Führen Sie alle nicht-funktionalen Anforderungen Ihres Systems auf.  
 Beispiele: Betriebssystem, Antwortzeiten, Performancegrenzen.
