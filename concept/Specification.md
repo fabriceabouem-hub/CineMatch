@@ -21,17 +21,19 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 
 **Lösung:** Eine Person erstellt eine Gruppe, die anderen treten per Code bei. Jedes Mitglied liked oder disliked Filmvorschläge. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match.
 
-**Nutzen aus Anbietersicht:**
-    • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen
-    • Einfache Bedienung, die ohne Anleitung auskommt
-    • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt
-**Priorisierung der Ziele:**
-    1. Muss: Nutzerverwaltung, Gruppen, Filmvorschläge, Like/Dislike, Match
-    2. Soll: Filter nach Genre und Erscheinungsjahr, Gruppe verlassen
-    3. Kann: Filter nach Schauspieler, Streaming-Anbieter, Match-Historie, Profilverwaltung
+**Nutzen aus Anbietersicht:**  
+    • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen  
+    • Einfache Bedienung, die ohne Anleitung auskommt  
+    • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt  
 
-**Nicht Ziel des Projekts:**
-    • Abspielen von Filmen
+**Priorisierung der Ziele:**  
+    1. Muss: Nutzerverwaltung, Gruppen, Filmvorschläge, Like/Dislike, Match  
+    2. Soll: Filter nach Genre und Erscheinungsjahr, Gruppe verlassen  
+    3. Kann: Filter nach Schauspieler, Streaming-Anbieter, Match-Historie, Profilverwaltung  
+
+
+**Nicht Ziel des Projekts:**  
+    • Abspielen von Filmen  
     • Bezahlfunktionen
 
 ## 2. Anforderungsanalyse
