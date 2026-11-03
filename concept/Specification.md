@@ -11,13 +11,6 @@
 
 [TOC]
 
-> **Anmerkung:**  
-> Mit der hier vorgegebenen Gliederung haben Sie einen ausführlichen Rahmen zur Planung Ihres Projektes.  
-> Entfernen Sie bei der Bearbeitung des Dokumentes allen Fülltext und Kommentare.  
->  
-> Bitte versuchen Sie, möglichst alle Abbildungen in guter (=lesbarer) Qualität direkt in das Dokument einzufügen. 
-> Wenn möglich, ist hier die Verwendung von Vektorgrafikformaten (SVG) für Diagramme zu bevorzugen. Die lässt sich auch direkt im Markdown-Dokument einbinden. 
-> In Einzelfällen können Sie sehr komplexe Darstellungen als separate Dateien im Verzeichnis ablegen.
 
 ## 1. Visionen und Ziele
 
@@ -61,23 +54,7 @@ Erstellen Sie ein Use-Case-Diagramm sowie eine Tabelle mit einer Beschreibung de
 | UC-09 | Filme filtern | Mitglied filtert Vorschläge nach Genre, Erscheinungsjahr (Soll) und Schauspieler (Kann). | Soll | Yunus |
 | UC-10 | Profil verwalten | Nutzer ändert Benutzernamen oder löscht sein Konto. | Kann | Fabrice |
 | UC-11 | Match-Historie | Gruppe sieht alle bisherigen Matches. | Kann | Mario |
-| UC-12 | Streaming-Anbieter anzeigen | Zu einem Film werden Streaming-Anbieter angezeigt. | Kann | Fabrice |
 
-
-
-
-**Hinweise:**
-- Wenn Sie mehr als 15 Use Cases haben, beschränken Sie sich in der Tabelle auf die kompliziertesten 15.  
-- Optional: wichtige Prozesse als Prozessdiagramm festhalten.  
-- Legen Sie fest, welches Teammitglied für welchen Use Case verantwortlich ist.  
-- Nummerieren Sie alle Anforderungen (damit Sie sich in Abschnitt 4 darauf beziehen können).
-
-**Empfohlene Aufgabenverteilung:** Nicht nach Architekturkomponente, sondern nach Funktionalität/Use Case.
-
-Beispiel:
-- A implementiert „Bild Erkennen“ inkl. Frontend/KI  
-- B kümmert sich um die Nutzerverwaltung inkl. Datenbasis  
-- C ist zuständig für Frontend
 
 ### 2.2 Nicht-funktionale Anforderungen
 
@@ -93,47 +70,31 @@ Beispiel:
 | NFA-08 | Die Match-Logik und die Services erreichen mindestens 70 % Zeilenabdeckung durch Unit-Tests. Jeder Muss-Use-Case hat mindestens einen automatisierten Test. |
 | NFA-09 | Die TMDB-Quellenangabe wird in der Oberfläche angezeigt, wie in den TMDB-Nutzungsbedingungen verlangt. |
 
-Führen Sie alle nicht-funktionalen Anforderungen Ihres Systems auf.  
-Beispiele: Betriebssystem, Antwortzeiten, Performancegrenzen.
-
-**Schreiben Sie konkret und realistisch:**
-
-**Nicht so:**
-- „Unser System soll skalierbar und sicher sein.“ (Was heißt das denn?) 
-- „Unser System soll auf allen Betriebssystemen laufen“ (völlig unrealistisch)
-
-**Besser:**
-- Die Bilderkennung soll nicht länger als 10 Sek. dauern bei min. 51 % Accuracy.  
-- Das System wird nur für Windows Edge entwickelt. Safari wird nicht unterstützt.  
-- Die Bedienung wird nur für einen Nutzer unterstützt.  
-- Nutzereingaben werden nicht auf Korrektheit überprüft.
-- Der Prozess soll in 1 Minute abschließbar sein, darüber hinaus werden keine Bemühungen unternommen, die Geschwindigkeit zu verbessern.
 
 ### 2.3 Risiken
 
-Beschreiben Sie mögliche Risiken für die erfolgreiche Umsetzung Ihres Projekts!  
-Welche Maßnahmen können Sie ergreifen, um die Risiken zu reduzieren?  
-Stellen Sie dies in einer Tabelle dar.
-
-**Beispiele:**
-
 | Risiko | Maßnahme |
-|--------|-----------|
-| Störung in der Teamkommunikation | Verpflichtende Teilnahme am Teammeeting jeden Montag 12 Uhr via Zoom, klare Kapselung der Zuständigkeiten, Pair Programming Donnerstag 10–11:30 |
-| Programm funktioniert nicht | Review der Zielerreichung im Vergleich mit der Meilensteinplanung jeden Montag |
-| Bilderkennung liefert unzureichende Qualität | Fallback auf Methode X oder Methode Y (aus der Recherche) |
+| :--- | :--- |
+| Störung in der Teamkommunikation | Wöchentliches Teammeeting, Pflichtteilnahme, klare Zuständigkeit je Use Case. |
+| Ausfall oder Krankheit eines Mitglieds | Muss-Umfang klein halten, jeder Merge Request wird von einer zweiten Person geprüft, sodass Aufgaben übernommen werden können. |
+| TMDB ist nicht erreichbar oder drosselt Anfragen | Geladene Filme in der Datenbank zwischenspeichern. Für Tests eine Fake-Implementierung von IMovieProvider nutzen. |
+| Einarbeitung ins Frontend (Blazor) dauert zu lange | In den ersten zwei Wochen ein einfaches Beispiel-UI aufbauen. Fallback: Razor Pages ohne interaktive Komponenten. |
+| Merge-Konflikte durch gleichzeitige Arbeit | Kleine Feature-Branches, regelmäßige Integration in develop, Merge Requests innerhalb von zwei Tagen prüfen. |
+| Zeitplan wird nicht eingehalten | Wöchentlicher Abgleich mit dem Meilensteinplan. |
 
 
 ### 2.4 GUI
 
-Erstellen Sie ein Mockup Ihrer GUI.  
-Zeichnen Sie die wichtigen Oberflächen und beschreiben Sie deren Funktion.
+Die GUI besteht aus sechs Hauptansichten.
 
-**Hinweise:**
-- Jeder weiß, wie ein Login aussieht – konzentrieren Sie sich auf spezifische Teile.  
-- Nutzen Sie Tools wie PowerPoint, Figma, Inkscape, Paint oder WPF.  
-- Denken Sie an Usability und Konsistenz mit dem Use-Case-Diagramm.  
-- Vermeiden Sie, dass ein Teammitglied nur GUI „malt“ ohne zu programmieren.
+| Ansicht | Funktion | Use Cases |
+| :--- | :--- | :--- |
+| Registrierung/Anmeldung | Zwei Formulare mit Umschalter | UC-01, UC-02 |
+| Gruppenübersicht | Liste der eigenen Gruppen, Buttons „Gruppe erstellen“ und „Beitreten“ | UC-03, UC-04, UC-05 |
+| Gruppendetail | Name, Beitrittscode zum Kopieren, Mitgliederliste, Link zu Matches | UC-05, UC-11 |
+| Swipe-Ansicht | Große Filmkarte mit Poster, Titel, Jahr, Kurzbeschreibung und Buttons „Like“ und „Dislike“ | UC-06, UC-07 |
+| Filter | Auswahl von Genre, Erscheinungsjahr und Schauspieler | UC-09 |
+| Match-Ansicht | Hervorgehobene Anzeige des gemeinsam gelikten Films, bei mehreren Matches eine Liste | UC-08, UC-11 |
 
 ## 3. Realisierung
 
@@ -183,11 +144,23 @@ Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.
 
 ## 5. Kooperationen, Zeitschiene und Verwertungsplan
 
-- Arbeiten Sie mit anderen Teams oder Studiengängen zusammen?  
-- Erstellen Sie einen Meilensteinplan (welche Funktion bis wann, durch wen?).  
-- Beschreiben Sie einen Verwertungsplan: Was passiert nach Projektende?  
-  (z. B. GitHub-Veröffentlichung, Startup, Bachelorarbeit, private Nutzung etc.)
-- Lizenz: Überlegen Sie, ob Ihre Software Open Source sein soll (z. B. MIT-Lizenz).  Nutzen Sie ggf. ein Online-Tool zur Lizenzerstellung: https://choosealicense.com/
+Kooperationen: Es gibt keine Zusammenarbeit mit anderen Teams oder Studiengängen. Als externe Datenquelle dient TMDB.
+
+Meilensteinplan:
+| Bis | Meilenstein | Verantwortlich |
+| :--- | :--- | :--- |
+| 08.11.2026 | Technische Spezifikation, GitLab-Setup (Solution, .gitignore, Klassen und Methoden, README) | alle |
+| 22.11.2026 | UC-01, UC-02 (Registrierung, Anmeldung) und Datenbasis | Fabrice |
+| 22.11.2026 | UC-03, UC-04 (Gruppe erstellen, beitreten) | Mario |
+| 22.11.2026 | UC-06 (Filmvorschläge mit TMDB) | Fabrice |
+| 06.12.2026 | UC-05 (Gruppen und Mitglieder), UC-07 (Like/Dislike) | Mario, Yunus |
+| 20.12.2026 | UC-08 (Match) inklusive Unit- und Funktionstests, lauffähiger Gesamtablauf | Yunus mit allen |
+| 17.01.2027 | UC-09 (Filter), Soll-Funktionen, Fehlerbehebung | Mario, Yunus |
+| nach Kursplan | Kann-Funktionen (UC-10, UC-11, UC-12), Abschlusstest, Dokumentation | alle |
+
+Verwertungsplan: Nach Projektende wird der Quellcode mit README und Screenshots auf GitHub veröffentlicht. Eine Weiterentwicklung als private Anwendung für Freundeskreise ist möglich.
+
+Lizenz: MIT-Lizenz. Die Filmdaten stammen von TMDB und unterliegen deren Nutzungsbedingungen.
 
 ## Letzter Check
 
