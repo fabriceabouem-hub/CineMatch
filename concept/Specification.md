@@ -59,7 +59,6 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 | UC-09 | Filme filtern | Mitglied filtert Vorschläge nach Genre, Erscheinungsjahr (Soll) und Schauspieler (Kann). | Soll | Yunus |
 | UC-10 | Profil verwalten | Nutzer ändert Benutzernamen oder löscht sein Konto. | Kann | Fabrice |
 | UC-11 | Match-Historie | Gruppe sieht alle bisherigen Matches. | Kann | Mario |
-``Antwort Team:``
 | ``Antwort Team:``UC-12 | QR-Code anzeigen | Die Gruppe zeigt den Beitrittscode als QR-Code an. | Kann | Mario |
 | UC-13 | Filmbewertung anzeigen | Zu einem Film wird eine Bewertung angezeigt (TMDB-Bewertung). | Kann | Yunus |
 
