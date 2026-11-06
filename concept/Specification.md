@@ -20,15 +20,15 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 **Problem:** Bei Filmabenden mit mehreren Personen dauert die Auswahl oft länger als der Film. Streamingdienste zeigen nur persönliche Empfehlungen, nicht die Schnittmenge einer Gruppe.
 
 **Lösung:** ``Antwort Team:``
-Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Beitrittscode (als QR-Code anzeigbar). Die anderen Mitglieder geben diesen Code in der App ein und treten der Gruppe bei. Das System stellt der Gruppe einen gemeinsamen Pool von Filmen bereit (siehe UC-06). Jedes Mitglied liked oder disliked die Filme des Pools. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match. Haben alle Mitglieder den gesamten Pool bewertet und es gibt kein Match, zeigt die App die Filme mit den meisten Likes („Beinahe-Match“) und bietet an, einen neuen Pool zu laden.
+Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Beitrittscode (als QR-Code anzeigbar). Die anderen Mitglieder geben diesen Code in der App ein und treten der Gruppe bei. Das System stellt der Gruppe einen gemeinsamen Pool von Filmen bereit. Jedes Mitglied liked oder disliked die Filme des Pools. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match. Haben alle Mitglieder den gesamten Pool bewertet und es gibt kein Match, zeigt die App die Filme mit den meisten Likes („Beinahe-Match“) und bietet an, einen neuen Pool zu laden.
 
 ``Anmerkung ER: Was für ein Code? Genauer sein bei den Formulierungen; Gibt es ein Fallback-Mechanismus wenn man nach einer Zeit keinen Film findet den alle "liken"?``
 
 
-**Nutzen aus Anbietersicht:**  ``ER: komische Formulierung``
-    • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen  
-    • Einfache Bedienung, die ohne Anleitung auskommt  ``ER: Das ist kein Nutzen sondern eine Eigenschaft``
-    • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt  
+**Nutzen für die Nutzerinnen und Nutzer:** 
+    • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen. 
+    • Zeitersparnis gegenüber einer langen Diskussion vor dem Filmabend.
+    • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt.  
 
 **Priorisierung der Ziele:**  
     1. Muss: Nutzerverwaltung, Gruppen, Filmvorschläge, Like/Dislike, Match  
