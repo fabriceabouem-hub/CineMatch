@@ -109,7 +109,6 @@ Die GUI besteht aus sechs Hauptansichten.
 ``ER: Hier sollten Sie mal etwas "skizzieren"/malen/generieren etc. - wir brauchen eine visuelle Vorstellung von der App``
 
 ```
-![Skizzen der sechs Hauptansichten von CineMatch](../img/gui-mockups.svg)
 Bis hierhin:
       _
      /(|
