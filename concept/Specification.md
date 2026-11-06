@@ -220,7 +220,7 @@ Das Klassendiagramm wird im GitLab als Code-Gerüst unter `program/src` umgesetz
 | Klasse | Felder | Zweck |
 | :--- | :--- | :--- |
 | User | Id, Username, Email, PasswordHash | Konto |
-| Group | Id, Name, JoinCode, CreatedByUserId | Gruppe mit eindeutigem 6-stelligem Beitrittscode |
+| Group | Id, Name, JoinCode, CreatedByUserId | Gruppe mit QR-Code |
 | GroupMember | GroupId, UserId, JoinedAt | Mitgliedschaft (zusammengesetzter Schlüssel) |
 | Movie | TmdbId, Title, PosterPath, Overview, Year, Rating | Zwischengespeicherter Film von TMDB |
 | GroupMovie | GroupId, TmdbId, Position | Filmpool der Gruppe (30 Filme pro Pool) |
