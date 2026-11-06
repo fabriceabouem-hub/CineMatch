@@ -95,7 +95,7 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 
 ### 2.4 GUI
 
-Die GUI besteht aus sechs Hauptansichten.
+Die GUI besteht aus sechs Hauptansichten. 
 
 | Ansicht | Funktion | Use Cases |
 | :--- | :--- | :--- |
@@ -109,6 +109,7 @@ Die GUI besteht aus sechs Hauptansichten.
 ``ER: Hier sollten Sie mal etwas "skizzieren"/malen/generieren etc. - wir brauchen eine visuelle Vorstellung von der App``
 
 ```
+![Skizzen der sechs Hauptansichten von CineMatch](../img/gui-mockups.svg)
 Bis hierhin:
       _
      /(|
