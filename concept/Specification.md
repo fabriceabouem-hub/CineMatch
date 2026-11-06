@@ -110,7 +110,7 @@ Die GUI besteht aus sechs Hauptansichten.
 
 ![CineMatch – GUI-Skizzen der sechs Hauptansichten](../img/CineMatch__GUI-Skizzen.png)
 ```
-![CineMatch – GUI-Skizzen der sechs Hauptansichten](../img/CineMatch__GUI-Skizzen.png)
+![CineMatch – GUI-Skizzen der sechs Hauptansichten](../img/CineMatch___GUI-Skizzen.png)
 Bis hierhin:
       _
      /(|
