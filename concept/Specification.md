@@ -74,7 +74,6 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 | NFA-04 | Eingaben werden auf Pflichtfelder und Format geprüft (gültige E-Mail, Passwort mit mindestens 8 Zeichen). Weitergehende Plausibilitätsprüfungen entfallen. |
 | NFA-05 | Die Daten liegen in einer lokalen SQLite-Datei. Es gibt kein produktives Hosting und keine Backups. ``ER: Naja, man will ja als Gruppe auf gemeinsame Daten zugreifen oder auch von einer Gruppe (mit einzelnen Endgeräten sammeln), daher müssen Sie schon was hosten oder intelligente P2P Kommunikation betreiben. Hosting klingt einfacher!`` |
 | ``Antwort Team:``NFA-05 | Die API wird auf einem Server gehostet, damit alle Gruppenmitglieder mit eigenen Geräten auf dieselben Daten zugreifen können. Die Daten liegen in einer SQLite-Datenbank auf diesem Server. Der Hosting-Ort wird im Team geklärt. Es gibt keine Backups. |
-
 | NFA-06 | Die Oberfläche ist nur auf Deutsch. Filmdaten werden von TMDB auf Deutsch angefragt. |
 | NFA-07 | Ein Match erscheint spätestens 5 Sekunden nach dem letzten Like. |
 | NFA-08 | Die Match-Logik und die Services erreichen mindestens 70 % Zeilenabdeckung durch Unit-Tests. Jeder Muss-Use-Case hat mindestens einen automatisierten Test. |
