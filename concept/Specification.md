@@ -105,7 +105,6 @@ Die GUI besteht aus sechs Hauptansichten.
 | Match-Ansicht | Hervorgehobene Anzeige des gemeinsam gelikten Films, bei mehreren Matches eine Liste | UC-08, UC-11 |
 
 ![CineMatch – GUI-Skizzen der sechs Hauptansichten](../img/CineMatch___GUI-Skizzen.png)
-Bis hierhin:
 
 
 ## 3. Realisierung
