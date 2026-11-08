@@ -257,7 +257,7 @@ MatchService ..> AppDbContext
 @enduml
 ```
 
-![Klassendiagramm](../img/klassendiagramm.png)
+![Klassendiagramm: Architektur, Interfaces und Entwurfsmuster](../img/klassendiagramm-gesamt.png)
 
 **Regeln für Filmpool und Match.**
 - Beim Start einer Runde lädt `MoviePoolService.LoadPool` über `IMovieProvider` 30 Filme, die für die Gruppe noch nicht im Pool waren, und speichert sie als `GroupMovie`. Alle Mitglieder bewerten denselben Pool.
