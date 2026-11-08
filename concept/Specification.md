@@ -124,37 +124,6 @@ Die GUI besteht aus sechs Hauptansichten.
 
 **Abhängigkeiten.** Die Komponenten hängen wie folgt voneinander ab; Pfeile bedeuten „nutzt“:
 
-```plantuml
-@startuml
-package "Client (Blazor)" {
-  [Login und Registrierung] as UI1
-  [Gruppenseiten] as UI2
-  [Swipe-, Filter- und Match-Seiten] as UI3
-}
-package "API (ASP.NET Core)" {
-  [AuthComponent] as Auth
-  [GroupComponent] as Group
-  [MovieComponent] as Movie
-  [VoteComponent] as Vote
-}
-[AppDbContext] as Db
-database SQLite
-cloud TMDB
-UI1 --> Auth
-UI2 --> Group
-UI3 --> Movie
-UI3 --> Vote
-Group --> Auth
-Vote --> Group
-Vote --> Movie
-Auth --> Db
-Group --> Db
-Movie --> Db
-Vote --> Db
-Db --> SQLite
-Movie --> TMDB
-@enduml
-```
 ![Komponentendiagramm](../img/komponentendiagramm.png)
 
 **Begründung der Werkzeug- und Bibliothekswahl.**
@@ -205,57 +174,6 @@ Das Klassendiagramm wird im GitLab als Code-Gerüst unter `program/src` umgesetz
 
 Implementierungen: `AuthService`, `GroupService`, `TmdbMovieProvider`, `GenreFilter`, `YearFilter`, `ActorFilter`, `MoviePoolService`, `VoteService`, `MatchService`. Alle Services nutzen `AppDbContext` (Namespace `CineMatch.Data`) mit den Tabellen Users, Groups, GroupMembers, Movies, GroupMovies, Votes und Matches.
 
-```plantuml
-@startuml
-skinparam classAttributeIconSize 0
-package Models {
-  class User { +Id : int +Username : string +Email : string +PasswordHash : string }
-  class Group { +Id : int +Name : string +JoinCode : string +CreatedByUserId : int }
-  class GroupMember { +GroupId : int +UserId : int +JoinedAt : DateTime }
-  class Movie { +TmdbId : int +Title : string +PosterPath : string +Overview : string +Year : int +Rating : double }
-  class GroupMovie { +GroupId : int +TmdbId : int +Position : int }
-  class Vote { +Id : int +GroupId : int +UserId : int +TmdbId : int +IsLike : bool }
-  class Match { +Id : int +GroupId : int +TmdbId : int +CreatedAt : DateTime }
-}
-package Services {
-  interface IAuthService
-  interface IGroupService
-  interface IMovieProvider
-  interface IMovieFilter
-  interface IMoviePoolService
-  interface IVoteService
-  interface IMatchService
-  class AuthService
-  class GroupService
-  class TmdbMovieProvider
-  class MoviePoolService
-  class VoteService
-  class MatchService
-}
-package Data { class AppDbContext }
-User "1" -- "*" GroupMember
-Group "1" -- "*" GroupMember
-Group "1" -- "*" GroupMovie
-Movie "1" -- "*" GroupMovie
-Group "1" -- "*" Vote
-Group "1" -- "*" Match
-Movie "1" -- "*" Vote
-IAuthService <|.. AuthService
-IGroupService <|.. GroupService
-IMovieProvider <|.. TmdbMovieProvider
-IMoviePoolService <|.. MoviePoolService
-IVoteService <|.. VoteService
-IMatchService <|.. MatchService
-MoviePoolService ..> IMovieProvider
-TmdbMovieProvider ..> IMovieFilter
-VoteService ..> IMatchService
-AuthService ..> AppDbContext
-GroupService ..> AppDbContext
-MoviePoolService ..> AppDbContext
-VoteService ..> AppDbContext
-MatchService ..> AppDbContext
-@enduml
-```
 
 ![Klassendiagramm: Architektur, Interfaces und Entwurfsmuster](../img/klassendiagramm-gesamt.png)
 
