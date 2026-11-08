@@ -104,20 +104,9 @@ Die GUI besteht aus sechs Hauptansichten.
 | Filter | Auswahl von Genre, Erscheinungsjahr und Schauspieler | UC-09 |
 | Match-Ansicht | Hervorgehobene Anzeige des gemeinsam gelikten Films, bei mehreren Matches eine Liste | UC-08, UC-11 |
 
-``ER: Hier sollten Sie mal etwas "skizzieren"/malen/generieren etc. - wir brauchen eine visuelle Vorstellung von der App``
 ![CineMatch – GUI-Skizzen der sechs Hauptansichten](../img/CineMatch___GUI-Skizzen.png)
 Bis hierhin:
-```
-      _
-     /(|
-    (  :
-   __\  \  _____
- (____)  `|
-(____)|   |
- (____).__|
-  (___)__.|_____
-  
-```
+
 
 ## 3. Realisierung
  
@@ -281,6 +270,18 @@ MatchService ..> AppDbContext
 - Der Client fragt den Match-Status in Intervallen von wenigen Sekunden ab (Polling), damit NFA-07 (spätestens 5 Sekunden nach dem letzten Like) eingehalten wird. Echtzeit-Push ist nicht Teil des Muss-Umfangs.
 
 ### 3.3 Externe Schnittstellen
+
+```
+      _
+     /(|
+    (  :
+   __\  \  _____
+ (____)  `|
+(____)|   |
+ (____).__|
+  (___)__.|_____
+  
+```
 
 
 | Schnittstelle | Art | Typ der Implementierung | Verantwortliche Komponente |
