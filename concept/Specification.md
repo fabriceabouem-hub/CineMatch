@@ -19,10 +19,8 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 
 **Problem:** Bei Filmabenden mit mehreren Personen dauert die Auswahl oft länger als der Film. Streamingdienste zeigen nur persönliche Empfehlungen, nicht die Schnittmenge einer Gruppe.
 
-**Lösung:** ``Antwort Team:``
+**Lösung:**
 Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Beitrittscode (als QR-Code anzeigbar). Die anderen Mitglieder geben diesen Code in der App ein und treten der Gruppe bei. Das System stellt der Gruppe einen gemeinsamen Pool von Filmen bereit. Jedes Mitglied liked oder disliked die Filme des Pools. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match. Haben alle Mitglieder den gesamten Pool bewertet und es gibt kein Match, zeigt die App die Filme mit den meisten Likes („Beinahe-Match“) und bietet an, einen neuen Pool zu laden.
-
-``Anmerkung ER: Was für ein Code? Genauer sein bei den Formulierungen; Gibt es ein Fallback-Mechanismus wenn man nach einer Zeit keinen Film findet den alle "liken"?``
 
 
 **Nutzen für die Nutzerinnen und Nutzer:** 
@@ -44,7 +42,7 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 
 ### 2.1 Funktionale Anforderungen / Use-Cases  
 
-``ER: Ich glaube man muss sich auch überlegen, welche Filme eigentlich der Gruppe präsentiert werden. Woher kommt die Menge von Filmen die man bewerten sollte? Wenn man alle Filme bewerten lässt, dauert das ja auch ziemlich lang. Hier sollte Sie sich noch etwas einfallen lassen. Ergänzen Sie auch gern die UCs um optionale UC die wir besprochen hatten: QR-Code anzeigen, IMDB-Rating, etc.``
+
 
 | ID | Use Case | Beschreibung | Priorität | Verantwortlich |
 | :--- | :--- | :--- | :--- | :--- | 
@@ -59,7 +57,7 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 | UC-09 | Filme filtern | Mitglied filtert Vorschläge nach Genre, Erscheinungsjahr (Soll) und Schauspieler (Kann). | Soll | Yunus |
 | UC-10 | Profil verwalten | Nutzer ändert Benutzernamen oder löscht sein Konto. | Kann | Fabrice |
 | UC-11 | Match-Historie | Gruppe sieht alle bisherigen Matches. | Kann | Mario |
-| ``Antwort Team:``UC-12 | QR-Code anzeigen | Die Gruppe zeigt den Beitrittscode als QR-Code an. | Kann | Mario |
+| UC-12 | QR-Code anzeigen | Die Gruppe zeigt den Beitrittscode als QR-Code an. | Kann | Mario |
 | UC-13 | Filmbewertung anzeigen | Zu einem Film wird eine Bewertung angezeigt (TMDB-Bewertung). | Kann | Yunus |
 
 
@@ -72,8 +70,8 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 | NFA-02 | Eine Gruppe hat 2 bis 10 Mitglieder. Für größere Gruppen werden keine Optimierungen vorgenommen. |
 | NFA-03 | Passwörter werden gehasht gespeichert. Gruppendaten sind nur für Mitglieder per JWT abrufbar. Der TMDB-Schlüssel liegt nur in User Secrets oder Umgebungsvariablen, nie im Repository. |
 | NFA-04 | Eingaben werden auf Pflichtfelder und Format geprüft (gültige E-Mail, Passwort mit mindestens 8 Zeichen). Weitergehende Plausibilitätsprüfungen entfallen. |
-| NFA-05 | Die Daten liegen in einer lokalen SQLite-Datei. Es gibt kein produktives Hosting und keine Backups. ``ER: Naja, man will ja als Gruppe auf gemeinsame Daten zugreifen oder auch von einer Gruppe (mit einzelnen Endgeräten sammeln), daher müssen Sie schon was hosten oder intelligente P2P Kommunikation betreiben. Hosting klingt einfacher!`` |
-| ``Antwort Team:``NFA-05 | Die API wird auf einem Server gehostet, damit alle Gruppenmitglieder mit eigenen Geräten auf dieselben Daten zugreifen können. Die Daten liegen in einer SQLite-Datenbank auf diesem Server. Der Hosting-Ort wird im Team geklärt. Es gibt keine Backups. |
+| NFA-05 | Die Daten liegen in einer lokalen SQLite-Datei. Es gibt kein produktives Hosting und keine Backups. |
+| NFA-05 | Die API wird auf einem Server gehostet, damit alle Gruppenmitglieder mit eigenen Geräten auf dieselben Daten zugreifen können. Die Daten liegen in einer SQLite-Datenbank auf diesem Server. Der Hosting-Ort wird im Team geklärt. Es gibt keine Backups. |
 | NFA-06 | Die Oberfläche ist nur auf Deutsch. Filmdaten werden von TMDB auf Deutsch angefragt. |
 | NFA-07 | Ein Match erscheint spätestens 5 Sekunden nach dem letzten Like. |
 | NFA-08 | Die Match-Logik und die Services erreichen mindestens 70 % Zeilenabdeckung durch Unit-Tests. Jeder Muss-Use-Case hat mindestens einen automatisierten Test. |
@@ -122,16 +120,13 @@ Bis hierhin:
 ```
 
 ## 3. Realisierung
-
-``ER: Den Rest brauchen wir natürlich noch! :P`` 
-
+ 
 ### 3.1 Komponenten
 
 Legen Sie die zu erstellenden Komponenten fest und ordnen Sie sie den Teammitgliedern zu.  
 Erstellen Sie ggf. ein Komponentendiagramm und zeigen Sie Abhängigkeiten auf.  
 Falls Sie externe Tools oder Bibliotheken verwenden, fügen Sie Zitate und Begründungen hinzu, warum Sie Tool A statt B gewählt haben.
 
-``Antwort Team:``
 | Komponente | Aufgabe | Verantwortlich | Abhängig von |
 | :--- | :--- | :--- | :--- |
 | AppDbContext (Data) | Zugriff auf SQLite, gemeinsames Datenmodell, Migrationen | Fabrice | – |
@@ -190,19 +185,6 @@ Movie --> TMDB
 
 ### 3.2 Interne Schnittstellen / Klassendiagramm
 
-Erstellen Sie ein Klassendiagramm, um die Schnittstellen zu spezifizieren. 
-Überlegen Sie, welche Funktionen von welcher Klasse bereitgestellt werden müssen.  
-Übertragen Sie Ihr Klassendiagramm außerdem in Code im GitLab – legen Sie entsprechend Ihres Entwurfs die notwendigen Dateien, Methoden, Felder etc. an. Die Methoden bleiben natürlich noch leer, Sie füllen den Entwurf später. Nutzen Sie diese Arbeit auch, um Ihren theoretischen Entwurf auf Sinnhaftigkeit zu prüfen.
-
-Das Klassendiagramm ist „ernst gemeint“ und stellt eine fundamentale Vorarbeit dar. Es ist vielleicht der „härteste“ Teil der technischen Spezifikation. Lagern Sie diese Aufgabe nicht an ein Teammitglied aus – stattdessen sollte jedes Teammitglied hier die notwendigen Methoden und Klassen für „seine“ Funktionalität einfügen (Use Cases!). Dies erfordert intensive Detailabsprachen und viel Zeitaufwand. Dieser lohnt sich aber. Durch gute Vorarbeit können Sie sich hier sehr, sehr viel Zeit und Ärger in den folgenden Wochen ersparen.
-
-**Hinweise:**
-- Arbeiten Sie gemeinsam am Diagramm – es ist zentrale Vorarbeit für die späteren Phasen.  
-- Gute Planung spart später viel Zeit.  
-- Nutzen Sie sinnvolle Entwurfsmuster (siehe Vorlesung Programmierung 2).
-- Für die Diagrammerstellung können Sie auch gern PlantUML nutzen (direkte Einbindung beim HTW gitlab leider noch nicht möglich).
-
-``Antwort Team:``
 
 Das Klassendiagramm wird im GitLab als Code-Gerüst unter `program/src` umgesetzt (Klassen, Interfaces, Felder und leere Methoden in `CineMatch.Core`, `CineMatch.Data` und `CineMatch.Api`). Jede Person trägt Klassen und Methoden für ihre Use Cases ein.
 
@@ -300,14 +282,6 @@ MatchService ..> AppDbContext
 
 ### 3.3 Externe Schnittstellen
 
-Beschreiben Sie alle externen Schnittstellen Ihres Systems in einer Tabelle:
-
-| Schnittstelle | Art | Typ der Implementierung | Verantwortliche Komponente |
-|----------------|-----|--------------------------|-----------------------------|
-| Beispiel: Dateiimport | Datei | Dateizugriff | ImportManager |
-| Beispiel: API-Anbindung | Serveranwendung | HTTP-Zugriff | NetworkController |
-
-``Antwort Team:``
 
 | Schnittstelle | Art | Typ der Implementierung | Verantwortliche Komponente |
 | :--- | :--- | :--- | :--- |
@@ -335,14 +309,6 @@ Beschreiben Sie alle externen Schnittstellen Ihres Systems in einer Tabelle:
 
 ## 4. Entwicklungs- und Teststrategie
 
-Definieren Sie Ihre Entwicklungs- und Teststrategie für Phase 2.  
-
-**Aspekte:**
-- Verwendung von Unit-Tests oder Funktionstests je Use Case  
-- Branching-Strategie (z. B. mehrere Branches, klare Namenskonventionen, wann wird ein Merge durchgeführt)  
-- Kommunikationsstruktur im Team, Zeitplan und Meilensteine: Notieren Sie hier auch möglichst konkret, wie Sie Ihre Kommunikation organisieren. Wann treffen Sie sich und wo? Was sind wichtige Meilensteine? Welchen (groben) Zeitplan haben Sie? Wann und wie wird die Einhaltung des Zeitplans überprüft?
-
-``Antwort Team:``
 **Tests:**
 - Unit-Tests mit xUnit für alle Services, besonders `MatchService` (Gruppen mit 2, 3 und 10 Mitgliedern, späterer Beitritt, Austritt, Beinahe-Match).
 - Je Use Case mindestens ein automatisierter Test: Funktionstest über die API mit `WebApplicationFactory` und einer SQLite-In-Memory-Datenbank.
