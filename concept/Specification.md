@@ -104,6 +104,7 @@ Die GUI besteht aus sechs Hauptansichten.
 | Filter | Auswahl von Genre, Erscheinungsjahr und Schauspieler | UC-09 |
 | Match-Ansicht | Hervorgehobene Anzeige des gemeinsam gelikten Films, bei mehreren Matches eine Liste | UC-08, UC-11 |
 
+
 ![CineMatch – GUI-Skizzen der sechs Hauptansichten](../img/CineMatch___GUI-Skizzen.png)
 
 
@@ -172,7 +173,6 @@ Movie --> TMDB
 
 
 ### 3.2 Interne Schnittstellen / Klassendiagramm
-
 
 Das Klassendiagramm wird im GitLab als Code-Gerüst unter `program/src` umgesetzt (Klassen, Interfaces, Felder und leere Methoden in `CineMatch.Core`, `CineMatch.Data` und `CineMatch.Api`). Jede Person trägt Klassen und Methoden für ihre Use Cases ein.
 
@@ -269,18 +269,6 @@ MatchService ..> AppDbContext
 - Der Client fragt den Match-Status in Intervallen von wenigen Sekunden ab (Polling), damit NFA-07 (spätestens 5 Sekunden nach dem letzten Like) eingehalten wird. Echtzeit-Push ist nicht Teil des Muss-Umfangs.
 
 ### 3.3 Externe Schnittstellen
-
-```
-      _
-     /(|
-    (  :
-   __\  \  _____
- (____)  `|
-(____)|   |
- (____).__|
-  (___)__.|_____
-  
-```
 
 
 | Schnittstelle | Art | Typ der Implementierung | Verantwortliche Komponente |
