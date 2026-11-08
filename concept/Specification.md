@@ -20,13 +20,15 @@ CineMatch beendet die endlose Diskussion „Welchen Film schauen wir heute?“: 
 **Problem:** Bei Filmabenden mit mehreren Personen dauert die Auswahl oft länger als der Film. Streamingdienste zeigen nur persönliche Empfehlungen, nicht die Schnittmenge einer Gruppe.
 
 **Lösung:**
-Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Beitrittscode (als QR-Code anzeigbar). Die anderen Mitglieder geben diesen Code in der App ein und treten der Gruppe bei. Das System stellt der Gruppe einen gemeinsamen Pool von Filmen bereit. Jedes Mitglied liked oder disliked die Filme des Pools. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match. Haben alle Mitglieder den gesamten Pool bewertet und es gibt kein Match, zeigt die App die Filme mit den meisten Likes („Beinahe-Match“) und bietet an, einen neuen Pool zu laden.
+Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Beitrittscode, der ausschließlich als QR-Code angezeigt wird. Die anderen Mitglieder scannen diesen QR-Code und treten so der Gruppe bei. Das System stellt der Gruppe einen gemeinsamen Pool von Filmen bereit. Jedes Mitglied liked oder disliked die Filme des Pools. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match. Haben alle Mitglieder den Pool bewertet und es gibt kein Match, zeigt die App die Filme mit den meisten Likes und bietet an, einen neuen Pool zu laden.
+
+**Beitrittscode**: Der Beitrittscode ist ein zufälliger, eindeutiger Schlüssel (12 Zeichen) der Gruppe. Der QR-Code enthält einen Link zur Anwendung mit diesem Schlüssel. Wer den QR-Code scannt, wird nach der Anmeldung der Gruppe hinzugefügt.
 
 
 **Nutzen für die Nutzerinnen und Nutzer:** 
     • Schnelle, faire Entscheidung für Gruppen von 2 bis 10 Personen. 
     • Zeitersparnis gegenüber einer langen Diskussion vor dem Filmabend.
-    • Erweiterbarer Kern (Filter, Streaming-Anbieter, Echtzeit), der sich in Sprints schrittweise ausbauen lässt.  
+    • Jede Person gibt ihre Meinung unabhängig ab, niemand muss sich in der Gruppe durchsetzen.  
 
 **Priorisierung der Ziele:**  
     1. Muss: Nutzerverwaltung, Gruppen, Filmvorschläge, Like/Dislike, Match  
@@ -48,8 +50,8 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 | :--- | :--- | :--- | :--- | :--- | 
 | UC-01 | Registrieren | Nutzer legt ein Konto mit Benutzername, E-Mail und Passwort an. | Muss | Fabrice |
 | UC-02 | Anmelden/Abmelden | Nutzer meldet sich mit E-Mail und Passwort an und erhält eine Sitzung. | Muss | Fabrice |
-| UC-03 | Gruppe erstellen | Nutzer erstellt eine Gruppe mit Namen, das System erzeugt einen Beitrittscode. | Muss | Mario |
-| UC-04 | Gruppe per Code beitreten | Nutzer gibt einen Code ein und wird Mitglied der Gruppe. | Muss | Mario |
+| UC-03 | Gruppe erstellen | Nutzer erstellt eine Gruppe mit Namen, das System erzeugt einen eindeutigen Beitrittscode und zeigt ihn als QR-Code an. | Muss | Mario |
+| UC-04 | Gruppe per QR-Code beitreten | Nutzer scannt den QR-Code der Gruppe, meldet sich bei Bedarf an und wird Mitglied der Gruppe. | Muss | Mario |
 | UC-05 | Gruppen und Mitglieder ansehen | Nutzer sieht seine Gruppen, deren Mitglieder und kann eine Gruppe verlassen. | Muss/Soll | Mario |
 | UC-06 | Filmvorschläge ansehen | Mitglied sieht den nächsten noch nicht bewerteten Film mit Poster, Titel, Jahr und Beschreibung. | Muss | Yunus |
 | UC-07 | Film liken/disliken | Mitglied bewertet den angezeigten Film, die Bewertung wird gespeichert. | Muss | Yunus |
@@ -66,11 +68,10 @@ Eine Person erstellt eine Gruppe, das System erzeugt dafür einen eindeutigen Be
 
 | ID | Anforderung |
 | :--- | :--- |
-| NFA-01 | Das System ist eine Webanwendung und wird nur mit aktuellem Chrome und Firefox unter Windows getestet. Safari und Mobilgeräte werden nicht gezielt unterstützt. |
+| NFA-01 | Das System ist eine Webanwendung und wird mit aktuellem Chrome und Firefox unter Windows getestet. Der Beitritt über den QR-Code-Link wird zusätzlich in einem aktuellen Smartphone-Browser getestet. Weitere Anpassungen für Mobilgeräte und Safari sind nicht Teil des Projekts.|
 | NFA-02 | Eine Gruppe hat 2 bis 10 Mitglieder. Für größere Gruppen werden keine Optimierungen vorgenommen. |
-| NFA-03 | Passwörter werden gehasht gespeichert. Gruppendaten sind nur für Mitglieder per JWT abrufbar. Der TMDB-Schlüssel liegt nur in User Secrets oder Umgebungsvariablen, nie im Repository. |
+| NFA-03 | Passwörter werden gehasht gespeichert. Gruppendaten sind nur für Mitglieder per JWT abrufbar. Beitrittscodes sind zufällig erzeugt und nicht erratbar. Der TMDB-Schlüssel liegt nur in User Secrets oder Umgebungsvariablen, nie im Repository. |
 | NFA-04 | Eingaben werden auf Pflichtfelder und Format geprüft (gültige E-Mail, Passwort mit mindestens 8 Zeichen). Weitergehende Plausibilitätsprüfungen entfallen. |
-| NFA-05 | Die Daten liegen in einer lokalen SQLite-Datei. Es gibt kein produktives Hosting und keine Backups. |
 | NFA-05 | Die API wird auf einem Server gehostet, damit alle Gruppenmitglieder mit eigenen Geräten auf dieselben Daten zugreifen können. Die Daten liegen in einer SQLite-Datenbank auf diesem Server. Der Hosting-Ort wird im Team geklärt. Es gibt keine Backups. |
 | NFA-06 | Die Oberfläche ist nur auf Deutsch. Filmdaten werden von TMDB auf Deutsch angefragt. |
 | NFA-07 | Ein Match erscheint spätestens 5 Sekunden nach dem letzten Like. |
@@ -98,11 +99,11 @@ Die GUI besteht aus sechs Hauptansichten.
 | Ansicht | Funktion | Use Cases |
 | :--- | :--- | :--- |
 | Registrierung/Anmeldung | Zwei Formulare mit Umschalter | UC-01, UC-02 |
-| Gruppenübersicht | Liste der eigenen Gruppen, Buttons „Gruppe erstellen“ und „Beitreten“ | UC-03, UC-04, UC-05 |
-| Gruppendetail | Name, Beitrittscode zum Kopieren, Mitgliederliste, Link zu Matches | UC-05, UC-11 |
-| Swipe-Ansicht | Große Filmkarte mit Poster, Titel, Jahr, Kurzbeschreibung und Buttons „Like“ und „Dislike“ | UC-06, UC-07 |
+| Gruppenübersicht | Liste der eigenen Gruppen, Buttons „Gruppe erstellen“ und „Beitreten“ (Beitritt durch Scannen des QR-Codes) | UC-03, UC-04, UC-05 |
+| Gruppendetail | Name, Beitrittscode zum Scannen, Mitgliederliste | UC-05, UC-11 |
 | Filter | Auswahl von Genre, Erscheinungsjahr und Schauspieler | UC-09 |
-| Match-Ansicht | Hervorgehobene Anzeige des gemeinsam gelikten Films, bei mehreren Matches eine Liste | UC-08, UC-11 |
+| Swipe-Ansicht | Große Filmkarte mit Poster, Titel, Jahr, Kurzbeschreibung und Buttons „Like“ und „Dislike“ | UC-06, UC-07 |
+| Match-Ansicht | 	Hervorgehobene Anzeige des gemeinsam gelikten Films, bei mehreren Matches eine Liste. Ohne Match: Filme mit den meisten Likes und Angebot für einen neuen Pool | UC-08, UC-11 |
 
 
 ![CineMatch – GUI-Skizzen der sechs Hauptansichten](../img/CineMatch___GUI-Skizzen.png)
@@ -112,9 +113,6 @@ Die GUI besteht aus sechs Hauptansichten.
  
 ### 3.1 Komponenten
 
-Legen Sie die zu erstellenden Komponenten fest und ordnen Sie sie den Teammitgliedern zu.  
-Erstellen Sie ggf. ein Komponentendiagramm und zeigen Sie Abhängigkeiten auf.  
-Falls Sie externe Tools oder Bibliotheken verwenden, fügen Sie Zitate und Begründungen hinzu, warum Sie Tool A statt B gewählt haben.
 
 | Komponente | Aufgabe | Verantwortlich | Abhängig von |
 | :--- | :--- | :--- | :--- |
