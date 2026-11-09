@@ -5,7 +5,7 @@
 	2. Mario Krüger
 	3. Yunus Yesilöz
 * Team: Team Löwe
-* Semester: 6
+* Semester: 5
 
 An dieser Stelle fügen Sie bitte eine kurze Beschreibung Ihres Projektes ein (2-3 Sätze). Außerdem sollten Sie das Logo ändern, in dem Sie die Datei ``img/teaser.png`` austauschen.
 
