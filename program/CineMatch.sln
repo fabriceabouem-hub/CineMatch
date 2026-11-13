@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9940195B-CF2D-4EE9-A9BE-4AE43314CF7B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMatch.Core", "src\CineMatch.Core\CineMatch.Core.csproj", "{21A7FF4B-95AF-446B-A10F-3BBC95FAC3FD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMatch.Api", "src\CineMatch.Api\CineMatch.Api.csproj", "{1ADFD7B8-A582-477F-898E-F2D170571571}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{8289B58C-3C9D-4AF3-82CC-456922BDCCA9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMatch.Tests", "tests\CineMatch.Tests\CineMatch.Tests.csproj", "{2A0E78C2-F6A8-4A7C-82E3-37F69DB31CBD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMatch.Data", "src\CineMatch.Data\CineMatch.Data.csproj", "{C3E94063-4114-41D6-A43F-B3B27B4A7CFA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CineMatch.Web", "src\CineMatch.Web\CineMatch.Web.csproj", "{2C3B2375-89F0-43C4-852C-6A47F18EC64A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{21A7FF4B-95AF-446B-A10F-3BBC95FAC3FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21A7FF4B-95AF-446B-A10F-3BBC95FAC3FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21A7FF4B-95AF-446B-A10F-3BBC95FAC3FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21A7FF4B-95AF-446B-A10F-3BBC95FAC3FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1ADFD7B8-A582-477F-898E-F2D170571571}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1ADFD7B8-A582-477F-898E-F2D170571571}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1ADFD7B8-A582-477F-898E-F2D170571571}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1ADFD7B8-A582-477F-898E-F2D170571571}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2A0E78C2-F6A8-4A7C-82E3-37F69DB31CBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A0E78C2-F6A8-4A7C-82E3-37F69DB31CBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A0E78C2-F6A8-4A7C-82E3-37F69DB31CBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2A0E78C2-F6A8-4A7C-82E3-37F69DB31CBD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3E94063-4114-41D6-A43F-B3B27B4A7CFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3E94063-4114-41D6-A43F-B3B27B4A7CFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3E94063-4114-41D6-A43F-B3B27B4A7CFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3E94063-4114-41D6-A43F-B3B27B4A7CFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C3B2375-89F0-43C4-852C-6A47F18EC64A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C3B2375-89F0-43C4-852C-6A47F18EC64A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C3B2375-89F0-43C4-852C-6A47F18EC64A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C3B2375-89F0-43C4-852C-6A47F18EC64A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{21A7FF4B-95AF-446B-A10F-3BBC95FAC3FD} = {9940195B-CF2D-4EE9-A9BE-4AE43314CF7B}
+		{1ADFD7B8-A582-477F-898E-F2D170571571} = {9940195B-CF2D-4EE9-A9BE-4AE43314CF7B}
+		{2A0E78C2-F6A8-4A7C-82E3-37F69DB31CBD} = {8289B58C-3C9D-4AF3-82CC-456922BDCCA9}
+		{C3E94063-4114-41D6-A43F-B3B27B4A7CFA} = {9940195B-CF2D-4EE9-A9BE-4AE43314CF7B}
+		{2C3B2375-89F0-43C4-852C-6A47F18EC64A} = {9940195B-CF2D-4EE9-A9BE-4AE43314CF7B}
+	EndGlobalSection
+EndGlobal
