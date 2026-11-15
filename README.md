@@ -54,7 +54,8 @@ dotnet run --project src/CineMatch.Web
 
 ## Erste Schritte
 
-Nach dem Start die im Terminal angezeigte Adresse im Browsser öffnen. CineMatch befindet sich in Entwicklung, weitere Funktionen folgen:
+Nach dem Start die im Terminal angezeigte Adresse im Browsser öffnen. 
+CineMatch befindet sich in Entwicklung, weitere Funktionen folgen:
 
 1. Anwendung starten.
 2. Benutzerkonto registrieren.
