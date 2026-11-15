@@ -22,17 +22,17 @@ CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitgl
 
 ## Installationsanweisungen
 
-# Voraussetzungen
+### Voraussetzungen
 
 - .NET 8 SDK
 - Visual Studio 2022 oder JetBrains Rider
 - Git
 
-# Projekt klonen
+### Projekt klonen
 
 git clone [https://gitlab.rz.htw\-berlin.de/programmierprojekt/wise202627/team\-loewe.git](https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git)
 
-# Projekt starten
+### Projekt starten
 
 cd program
 
@@ -57,7 +57,7 @@ dotnet run \-\-project src/CineMatch.Web
 5. Warten, bis alle Mitglieder abgestimmt haben.
 6. Das gemeinsame Match anzeigen lassen.
 
-# Verwendete Technologien
+### Verwendete Technologien
 
 - C\#
 - .NET 8
