@@ -7,6 +7,8 @@
 * Team: Team Löwe
 * Semester: 5
 
+Projektbeschreibung:
+
 CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitglied bewertet Filmvorschläge mit Like oder Dislike. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match und der Filmabend kann beginnen.
 
 ![alt text](CineMatch.png)
