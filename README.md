@@ -30,25 +30,32 @@ CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitgl
 
 ### Projekt klonen
 
+```
 git clone [https://gitlab.rz.htw\-berlin.de/programmierprojekt/wise202627/team\-loewe.git](https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git)
+```
 
 ### Projekt starten
 
-cd program
-
+```
+cd team-loewe/program
 dotnet restore
-
 dotnet build
-
+```
 Backend starten:
 
-dotnet run \-\-project src/CineMatch.Api
-
+```
+dotnet run --project src/CineMatch.Api
+```
 Frontend starten:
 
-dotnet run \-\-project src/CineMatch.Web
+```
+dotnet run --project src/CineMatch.Web
+```
 
 ## Erste Schritte
+
+Die Web-Oberfläche starten:
+Nach dem Start die im Terminal angezeigte Adresse im Browsser öffnen. CineMatch befindet sich in Entwicklung, weitere Funktionen folgen.
 
 1. Anwendung starten.
 2. Benutzerkonto registrieren.
