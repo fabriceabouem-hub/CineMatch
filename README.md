@@ -9,6 +9,7 @@
 
 *CineMatch* hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitglied bewertet Filme mit „Like“ oder „Dislike“, und sobald alle denselben Film geliked haben, steht der Filmabend fest. Die App wird in C# mit Blazor entwickelt und kann später um Filter wie Genre, Jahr  erweitert werden.
 
+
 <img src="img/teaser.png" alt="Project Logo" width="408">
 
 ## Übersicht
