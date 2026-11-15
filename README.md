@@ -22,11 +22,52 @@ CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitgl
 
 ## Installationsanweisungen
 
-Wie installiert man die Software? Was benötigt man? 
+# Voraussetzungen
+
+- .NET 8 SDK
+- Visual Studio 2022 oder JetBrains Rider
+- Git
+
+# Projekt klonen
+
+git clone [https://gitlab.rz.htw\-berlin.de/programmierprojekt/wise202627/team\-loewe.git](https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git)
+
+# Projekt starten
+
+cd program
+
+dotnet restore
+
+dotnet build
+
+Backend starten:
+
+dotnet run \-\-project src/CineMatch.Api
+
+Frontend starten:
+
+dotnet run \-\-project src/CineMatch.Web
 
 ## Erste Schritte
 
-Wie verwendet man das Programm? Hier genügt eine Beschreibung der ersten Schritte.
+1. Anwendung starten.
+2. Benutzerkonto registrieren.
+3. Eine Gruppe erstellen oder einer Gruppe per Code beitreten.
+4. Filme mit Like oder Dislike bewerten.
+5. Warten, bis alle Mitglieder abgestimmt haben.
+6. Das gemeinsame Match anzeigen lassen.
+
+# Verwendete Technologien
+
+- C\#
+- .NET 8
+- ASP.NET Core Web API
+- Blazor Web App
+- Entity Framework Core
+- SQLite
+- xUnit
+- TMDB API
+
 
 ## Links & Hinweise
 
