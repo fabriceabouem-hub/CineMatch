@@ -54,7 +54,6 @@ dotnet run --project src/CineMatch.Web
 
 ## Erste Schritte
 
-Die Web-Oberfläche starten:
 Nach dem Start die im Terminal angezeigte Adresse im Browsser öffnen. CineMatch befindet sich in Entwicklung, weitere Funktionen folgen.
 
 1. Anwendung starten.
