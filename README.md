@@ -31,7 +31,7 @@ CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitgl
 ### Projekt klonen
 
 ```
-git clone [https://gitlab.rz.htw\-berlin.de/programmierprojekt/wise202627/team\-loewe.git](https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git)
+git clone [https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git](https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git)
 ```
 
 ### Projekt starten
