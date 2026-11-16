@@ -5,7 +5,7 @@
 	2. Mario Krüger
 	3. Yunus Yesilöz
 * Team: Team Löwe
-* Semester: 5
+* Semester: 3
 
 Projektbeschreibung:
 
