@@ -18,8 +18,7 @@ CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitgl
 
 - ``concept/`` - Pflichtenheft/Spezifikation des Projektes
 - ``program/`` - Visual Studio Projekt
-- ``.gitignore`` - bereits erstelltes Git-Ignore (muss evtl. aktualisiert werden)
-
+- ``.gitignore`` - Git-Ignore für Visual Studio  / .NET
 ## Installationsanweisungen
 
 ### Voraussetzungen
@@ -31,7 +30,7 @@ CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitgl
 ### Projekt klonen
 
 ```
-git clone [https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git](https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git)
+git clone  https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git
 ```
 
 ### Projekt starten
