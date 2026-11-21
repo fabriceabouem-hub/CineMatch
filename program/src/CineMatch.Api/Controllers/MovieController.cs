@@ -23,4 +23,17 @@ public class MovieController : ControllerBase
 
         return Ok(movies);
     }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetMovie(int id)
+    {
+        var movie = await _provider.GetMovieAsync(id);
+
+        if (movie == null)
+        {
+            return NotFound();
+        }
+
+        return Ok(movie);
+    }
 }

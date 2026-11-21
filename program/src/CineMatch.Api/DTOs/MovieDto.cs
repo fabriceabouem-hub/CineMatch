@@ -8,7 +8,7 @@ public class MovieDto
 
     public string Overview { get; set; } = string.Empty;
 
-    public string PosterPath { get; set; } = string.Empty;
+    public string PosterUrl { get; set; } = string.Empty;
 
     public string ReleaseDate { get; set; } = string.Empty;
 }
