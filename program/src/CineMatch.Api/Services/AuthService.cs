@@ -68,6 +68,39 @@ public class AuthService
         return await _context.Users
             .FirstOrDefaultAsync( u => u.Email == email);
     }
+    public async Task<User?> UpdateProfileAsync(
+    int userId,
+    string username)
+    {
+        var user =
+            await _context.Users
+                .FindAsync(userId);
+
+        if (user == null)
+            return null;
+
+        user.Username = username;
+
+        await _context.SaveChangesAsync();
+
+        return user;
+    }
+    public async Task<bool> DeleteAccountAsync(
+    int userId)
+    {
+        var user =
+            await _context.Users
+                .FindAsync(userId);
+
+        if (user == null)
+            return false;
+
+        _context.Users.Remove(user);
+
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
 }
     
 

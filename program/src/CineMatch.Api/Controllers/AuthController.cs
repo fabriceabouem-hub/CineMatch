@@ -78,5 +78,36 @@ public class AuthController : ControllerBase
                 User = User.Identity?.Name
             });
         }
+    [HttpPut("profile/{id}")]
+    public async Task<IActionResult> UpdateProfile(
+    int id,
+    UpdateProfileRequest request)
+    {
+        var user =
+            await _authService
+                .UpdateProfileAsync(
+                    id,
+                    request.Username);
 
+        if (user == null)
+            return NotFound();
+
+        return Ok(user);
     }
+
+    [HttpDelete("account/{id}")]
+    public async Task<IActionResult> DeleteAccount(
+    int id)
+    {
+        var deleted =
+            await _authService
+                .DeleteAccountAsync(id);
+
+        if (!deleted)
+            return NotFound();
+
+        return NoContent();
+    }
+
+
+}
