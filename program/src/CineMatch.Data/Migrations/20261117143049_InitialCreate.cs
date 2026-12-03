@@ -46,7 +46,7 @@ namespace CineMatch.Data.Migrations
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     GroupId = table.Column<int>(type: "INTEGER", nullable: false),
-                    TmdbId = table.Column<int>(type: "INTEGER", nullable: false),
+                    MovieId = table.Column<int>(type: "INTEGER", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "TEXT", nullable: false)
                 },
                 constraints: table =>
@@ -60,7 +60,7 @@ namespace CineMatch.Data.Migrations
                 {
                     Id = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    TmdbId = table.Column<int>(type: "INTEGER", nullable: false),
+                    MovieId = table.Column<int>(type: "INTEGER", nullable: false),
                     Title = table.Column<string>(type: "TEXT", nullable: false),
                     PosterPath = table.Column<string>(type: "TEXT", nullable: false),
                     Overview = table.Column<string>(type: "TEXT", nullable: false),
@@ -94,7 +94,7 @@ namespace CineMatch.Data.Migrations
                         .Annotation("Sqlite:Autoincrement", true),
                     GroupId = table.Column<int>(type: "INTEGER", nullable: false),
                     UserId = table.Column<int>(type: "INTEGER", nullable: false),
-                    TmdbId = table.Column<int>(type: "INTEGER", nullable: false),
+                    MovieId = table.Column<int>(type: "INTEGER", nullable: false),
                     IsLike = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>

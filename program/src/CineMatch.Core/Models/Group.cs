@@ -21,7 +21,7 @@ public class Group
 
     public void AddVote(Vote vote)
     {
-        Votes.RemoveAll(v => v.UserId == vote.UserId && v.TmdbId == vote.TmdbId);
+        Votes.RemoveAll(v => v.UserId == vote.UserId && v.MovieId == vote.MovieId);
         Votes.Add(vote);
     }
 
@@ -30,7 +30,7 @@ public class Group
     {
         return Votes
             .Where(v => v.IsLike)
-            .GroupBy(v => v.TmdbId)
+            .GroupBy(v => v.MovieId)
             .Where(g => g.Select(v => v.UserId).Distinct().Count() == MemberIds.Count)
             .Select(g => g.Key);
     }
