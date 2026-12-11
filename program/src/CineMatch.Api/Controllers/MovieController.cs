@@ -36,4 +36,18 @@ public class MovieController : ControllerBase
 
         return Ok(movie);
     }
+    [HttpGet("search")]
+    public async Task<IActionResult> Search(
+    [FromQuery] string query)
+    {
+        var movies = await _provider.SearchMoviesAsync(query);
+
+        return Ok(movies);
+    }
+    [HttpGet("top-rated")]
+    public async Task<IActionResult> TopRated()
+    {
+        return Ok(
+            await _provider.GetTopRatedMoviesAsync());
+    }
 }

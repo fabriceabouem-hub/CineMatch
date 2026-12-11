@@ -93,7 +93,7 @@ namespace CineMatch.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("TmdbId")
+                    b.Property<int>("MovieId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Year")
@@ -139,7 +139,7 @@ namespace CineMatch.Data.Migrations
                     b.Property<bool>("IsLike")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("TmdbId")
+                    b.Property<int>("MovieId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("UserId")

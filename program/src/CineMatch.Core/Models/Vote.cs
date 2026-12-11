@@ -14,7 +14,8 @@ public class Vote
 
     public int UserId { get; set; }
 
-    public int TmdbId { get; set; }
+    public int MovieId { get; set; }
 
     public bool IsLike { get; set; }
+
 }
