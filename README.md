@@ -5,25 +5,75 @@
 	2. Mario Krüger
 	3. Yunus Yesilöz
 * Team: Team Löwe
-* Semester: 5
+* Semester: 3
 
-An dieser Stelle fügen Sie bitte eine kurze Beschreibung Ihres Projektes ein (2-3 Sätze). Außerdem sollten Sie das Logo ändern, in dem Sie die Datei ``img/teaser.png`` austauschen.
+Projektbeschreibung:
 
-<img src="img/teaser.png" alt="Project Logo" width="408">
+CineMatch hilft Gruppen, sich auf einen gemeinsamen Film zu einigen: Jedes Mitglied bewertet Filmvorschläge mit Like oder Dislike. Sobald alle Mitglieder denselben Film geliked haben, entsteht ein Match und der Filmabend kann beginnen.
+
+
+<img src="img/teaser.png" alt="CineMatch" width="408">
 
 ## Übersicht
 
 - ``concept/`` - Pflichtenheft/Spezifikation des Projektes
 - ``program/`` - Visual Studio Projekt
-- ``.gitignore`` - bereits erstelltes Git-Ignore (muss evtl. aktualisiert werden)
-
+- ``.gitignore`` - Git-Ignore für Visual Studio  / .NET
 ## Installationsanweisungen
 
-Wie installiert man die Software? Was benötigt man? 
+### Voraussetzungen
+
+- .NET 8 SDK
+- Visual Studio 2022 oder JetBrains Rider
+- Git
+
+### Projekt klonen
+
+```
+git clone  https://gitlab.rz.htw-berlin.de/programmierprojekt/wise202627/team-loewe.git
+```
+
+### Projekt starten
+
+```
+cd team-loewe/program
+dotnet restore
+dotnet build
+```
+Backend starten:
+
+```
+dotnet run --project src/CineMatch.Api
+```
+Frontend starten:
+
+```
+dotnet run --project src/CineMatch.Web
+```
 
 ## Erste Schritte
 
-Wie verwendet man das Programm? Hier genügt eine Beschreibung der ersten Schritte.
+Nach dem Start die im Terminal angezeigte Adresse im Browsser öffnen. 
+
+Geplanter Ablauf (in Entwicklung):
+1. Anwendung starten.
+2. Benutzerkonto registrieren.
+3. Eine Gruppe erstellen oder einer Gruppe per Code beitreten.
+4. Filme mit Like oder Dislike bewerten.
+5. Warten, bis alle Mitglieder abgestimmt haben.
+6. Das gemeinsame Match anzeigen lassen.
+
+### Verwendete Technologien
+
+- C\#
+- .NET 8
+- ASP.NET Core Web API
+- Blazor Web App
+- Entity Framework Core
+- SQLite
+- xUnit
+- TMDB API
+
 
 ## Links & Hinweise
 
